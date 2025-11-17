@@ -214,8 +214,11 @@ script = do
         -- Test 1: Veritasium Videos (Latest)
         >>= step "veritasium-videos-latest" "https://www.youtube.com/playlist?list=UULFy0tKL1T7wFoYcxCe0xjN6Q&playnext=1" page (
             \page' -> do
+                _ <- T.unsafeEvaluateStringFunction ("document.head.remove();document.body.innerHTML = '<div id=\"lock\">WAITING</div>';") page'
+                delay (Milliseconds 500.0)
+                _ <- T.pageWaitForSelector (T.Selector "#lock") {} page'
+                delay (Milliseconds 500.0)
                 T.goto (T.URL "https://www.youtube.com/@veritasium/videos") page'
-                injectUserscript page'
                 delay (Milliseconds 1000.0)
         )
 
@@ -229,8 +232,11 @@ script = do
         -- Test 3: 3Blue1Brown Videos (Latest)
         >>= step "3b1b-videos-latest" "https://www.youtube.com/playlist?list=UULFy0tKL1T7wFoYcxCe0xjN6Q&playnext=1" page (
             \page' -> do
+                _ <- T.unsafeEvaluateStringFunction ("document.head.remove();document.body.innerHTML = '<div id=\"lock\">WAITING</div>';") page'
+                delay (Milliseconds 500.0)
+                _ <- T.pageWaitForSelector (T.Selector "#lock") {} page'
+                delay (Milliseconds 500.0)
                 T.goto (T.URL "https://www.youtube.com/@3blue1brown/videos") page'
-                injectUserscript page'
                 delay (Milliseconds 1000.0)
         )
 
@@ -244,8 +250,11 @@ script = do
         -- Test 5: Tom Scott Videos (Latest)
         >>= step "tomscott-videos-latest" "https://www.youtube.com/playlist?list=UULFy0tKL1T7wFoYcxCe0xjN6Q&playnext=1" page (
             \page' -> do
+                _ <- T.unsafeEvaluateStringFunction ("document.head.remove();document.body.innerHTML = '<div id=\"lock\">WAITING</div>';") page'
+                delay (Milliseconds 500.0)
+                _ <- T.pageWaitForSelector (T.Selector "#lock") {} page'
+                delay (Milliseconds 500.0)
                 T.goto (T.URL "https://www.youtube.com/@TomScottGo/videos") page'
-                injectUserscript page'
                 delay (Milliseconds 1000.0)
         )
 
